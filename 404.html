@@ -19,10 +19,12 @@ if (g) {
 } else if (h) {
   location.replace('https://jemappellehuong.com' + (h[1] || '/') + q);
 } else {
-  // Gõ sai hoa/thường kiểu /bizon/, /Bizon/ → đưa về đúng /BizOn/ kèm phần đường dẫn còn lại
+  // BizOn (01/12/2026): kho BizOn đã riêng tư, trang chạy ở bizonland.com. Mọi đường dẫn /BizOn/… (kể cả gõ sai
+  // hoa/thường) đưa thẳng sang bizonland.com kèm phần đường dẫn còn lại. Trước đây nhánh này đẩy về lại /BizOn/,
+  // khi /BizOn/ không còn trang thì tải lại mãi không dừng.
   var m = p.match(/^\/bizon(\/.*)?$/i);
   if (m) {
-    location.replace('/BizOn' + (m[1] || '/') + location.search + location.hash);
+    location.replace('https://bizonland.com' + (m[1] || '/') + q);
   } else {
     // Mọi đường dẫn lạ khác → trang học thuật, đúng như gốc tên miền trong index.html.
     // Trước đây nhánh này đẩy tất cả về /BizOn/, nên một trang dự án tạm hỏng cũng
